@@ -78,3 +78,18 @@ def read_fasta(path):
 
     return sequences
 
+
+seqs = read_fasta("month1/week1/example.fasta")
+for header, seq in seqs.items():
+    total = (
+        seq.upper().count("A")
+        + seq.upper().count("T")
+        + seq.upper().count("G")
+        + seq.upper().count("C")
+    )
+    print("Length:", len(seq))
+    print("A+T+G+C:", total)
+    print("Match:", total == len(seq))
+
+seqs = read_fasta("month1/week1/does_not_exist.fasta")
+print("Returned:", seqs)
