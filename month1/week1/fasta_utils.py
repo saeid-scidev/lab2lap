@@ -1,8 +1,11 @@
 """FASTA utilities for lab2lap — Month 1, Week 1."""
 
+import logging
+
+logger = logging.getLogger(__name__)
 
 def read_fasta(path):
-    """Read a FASTA file and return a dict: {header: sequence}."""
+    """Read a FASTA file and return {header: sequence}."""
     sequences = {}
     header = None
     seq_lines = []
@@ -23,11 +26,24 @@ def read_fasta(path):
             if header is not None:
                 sequences[header] = "".join(seq_lines)
     except FileNotFoundError:
-        print(f"Error: file not found → {path}")
+        logger.error("File not found: %s", path)
+        return {}
+    except PermissionError:
+        logger.error("Permission denied: %s", path)
+        return {}
+    except Exception as e:
+        logger.exception("Unexpected error while reading %s: %s", path, e)
         return {}
 
+    if not sequences:
+        logger.warning("No sequences found in %s", path)
     return sequences
 
+def setup_logging(level=logging.INFO):
+    logging.basicConfig(
+        level=level,
+        format="%(asctime)s | %(levelname)s | %(message)s",
+    )
 
 def gc_content(seq):
     """Return GC fraction (0–1)."""
