@@ -1,0 +1,4 @@
+gene,n_records,mean_length,max_length,mean_gc
+FOXO3,1,7296.0,7296,0.4881
+SIRT1,1,4107.0,4107,0.4064
+TP53,1,2512.0,2512,0.5338
