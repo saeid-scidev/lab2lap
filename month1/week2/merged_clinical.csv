@@ -1,0 +1,4 @@
+file,header,length,gc_content,gene,sample_id,name,age,glucose
+foxo3.fasta,"NM_001455.4 Homo sapiens forkhead box O3 (FOXO3), transcript variant 1, mRNA",7296,0.4881,FOXO3,S1,Ali,45,110
+sirt1.fasta,"NM_012238.5 Homo sapiens sirtuin 1 (SIRT1), transcript variant 1, mRNA",4107,0.4064,SIRT1,S2,Sara,52,140
+tp53.fasta,"NM_000546.6 Homo sapiens tumor protein p53 (TP53), transcript variant 1, mRNA",2512,0.5338,TP53,S3,Reza,38,95
