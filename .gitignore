@@ -18,3 +18,12 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# R artifacts
+.RData
+.Rhistory
+.Rproj.user/
+
+# Week 4 raw data (large, reproducible from GEO)
+month1/week4/data/
+*.count.txt.gz
